@@ -42,6 +42,9 @@ class ActivityLogsController extends Controller{
             ->addColumn('created_at', function($row){
                 return Carbon::parse($row->created_at)->format('d F Y H:i:s');
             })
+            ->filterColumn('username', function($query, $keyword){
+                $query->where('us.username', 'like', "%$keyword%");
+            })
             ->rawColumns(['action'])
             ->make(true);
     }
